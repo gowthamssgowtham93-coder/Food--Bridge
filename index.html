@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodBridge – Rescue Food. Reduce Waste. Feed Communities.</title>
+  <meta name="description" content="Connecting 15 campus food providers with NGOs through smart food aggregation and multi-stop route optimization.">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
+
+  <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Leaflet.js CSS for Interactive Maps -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-icon">🌱</span>
+        <span>FoodBridge</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#hero" class="nav-link active">Home</a></li>
+          <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+          <li><a href="#problem-solution" class="nav-link">Aggregation Engine</a></li>
+          <li><a href="http://127.0.0.1:5000/impact" class="nav-link">Impact & Analytics</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-cta">
+        <a href="http://127.0.0.1:5000/login" class="btn btn-sm btn-secondary">Portal Sign In</a>
+        <a href="http://127.0.0.1:5000/register" class="btn btn-sm btn-primary">Join Platform</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-tag">
+          <span>🌱 Smart Multi-Stop Food Redistribution</span>
+        </div>
+        <h1 class="hero-title">
+          Rescue Food.<br>
+          Reduce Waste.<br>
+          <span class="highlight">Feed Communities.</span>
+        </h1>
+        <p class="hero-subtitle">
+          Connecting 9 bakeries, 4 restaurants, and 2 hostel messes around college campuses with community kitchens. We eliminate logistics barriers by aggregating small surplus donations into optimized, multi-stop pickup routes.
+        </p>
+
+        <div class="hero-actions">
+          <a href="http://127.0.0.1:5000/login?role=bakery" class="btn btn-lg btn-primary">
+            <span>🍞 Food Donor Portal</span>
+          </a>
+          <a href="http://127.0.0.1:5000/login?role=ngo" class="btn btn-lg btn-outline-primary">
+            <span>🏢 NGO Beneficiary Hub</span>
+          </a>
+          <a href="http://127.0.0.1:5000/login?role=volunteer" class="btn btn-lg btn-secondary">
+            <span>🚴 Volunteer Driver Portal</span>
+          </a>
+        </div>
+
+        <!-- Quick Demo Login Bar -->
+        <div style="background:var(--white); border:1px solid var(--border-light); border-radius:var(--radius-md); padding:0.85rem 1.25rem; display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap; font-size:0.85rem;">
+          <span style="font-weight:700; color:var(--gray-700);">⚡ Quick Portal Links:</span>
+          <a href="http://127.0.0.1:5000/login?role=ngo" class="badge" style="background:#dbeafe; color:#1e40af; text-decoration:none;">NGO (Hope)</a>
+          <a href="http://127.0.0.1:5000/login?role=volunteer" class="badge" style="background:#fef3c7; color:#92400e; text-decoration:none;">Volunteer (Alex)</a>
+          <a href="http://127.0.0.1:5000/login?role=bakery" class="badge" style="background:#d1fae5; color:#065f46; text-decoration:none;">Bakery (Sunrise)</a>
+          <a href="http://127.0.0.1:5000/impact" class="badge" style="background:#ede9fe; color:#5b21b6; text-decoration:none;">Impact Analytics</a>
+        </div>
+      </div>
+
+      <!-- Live Demonstration Stats Card & Route Badge -->
+      <div class="hero-card">
+        <div class="hero-card-header">
+          <span class="hero-card-title">Campus Food Aggregator</span>
+          <span class="badge badge-available">● Live Network Active</span>
+        </div>
+
+        <div style="margin-bottom:1.25rem;">
+          <div style="font-size:0.85rem; color:var(--gray-500); margin-bottom:0.25rem;">Tonight's College Area Surplus</div>
+          <div style="font-family:'Outfit',sans-serif; font-size:2.4rem; font-weight:800; color:var(--primary-800); line-height:1;">
+            165 <span style="font-size:1.1rem; font-weight:600; color:var(--gray-600);">Meals Available</span>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; margin-bottom:1.25rem;">
+          <div style="background:var(--gray-50); padding:0.75rem; border-radius:var(--radius-md); border:1px solid var(--gray-200);">
+            <div style="font-size:0.75rem; color:var(--gray-500); font-weight:600;">ACTIVE DONORS</div>
+            <div style="font-size:1.25rem; font-weight:700; color:var(--gray-900);">15 Providers</div>
+            <div style="font-size:0.7rem; color:var(--gray-500);">9 Bakeries, 4 Diners, 2 Messes</div>
+          </div>
+          <div style="background:var(--primary-50); padding:0.75rem; border-radius:var(--radius-md); border:1px solid var(--primary-100);">
+            <div style="font-size:0.75rem; color:var(--primary-800); font-weight:700;">ROUTE SAVINGS</div>
+            <div style="font-size:1.25rem; font-weight:700; color:var(--primary-900);">38.7 km Saved</div>
+            <div style="font-size:0.7rem; color:var(--primary-700);">~85.9% lower transport distance</div>
+          </div>
+        </div>
+
+        <!-- Mini Route Highlight Banner -->
+        <div style="background:linear-gradient(135deg, #0f5132, #198754); color:white; padding:1rem; border-radius:var(--radius-md); font-size:0.85rem;">
+          <div style="font-weight:700; margin-bottom:0.25rem;">🚀 Smart Multi-Stop Routing Engine</div>
+          <p style="margin:0; opacity:0.9; font-size:0.8rem;">
+            Instead of 15 separate trips, our Nearest-Neighbour algorithm plans a single cohesive loop delivering over 80+ meals directly to Hope Community NGO.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Counters Section -->
+  <section style="background:var(--white); padding:2.5rem 0; border-top:1px solid var(--border-light); border-bottom:1px solid var(--border-light);">
+    <div class="container stats-grid" style="margin-bottom:0;">
+      <div class="stat-card">
+        <div class="stat-label">Total Surplus Rescued</div>
+        <div class="stat-value">165</div>
+        <div class="stat-sub"><span>🍲</span> Meals redirected from disposal</div>
+      </div>
+
+      <div class="stat-card orange">
+        <div class="stat-label">Participating Providers</div>
+        <div class="stat-value">15</div>
+        <div class="stat-sub"><span>📍</span> Within 1.5 km campus radius</div>
+      </div>
+
+      <div class="stat-card blue">
+        <div class="stat-label">Coordinated Plans</div>
+        <div class="stat-value">2</div>
+        <div class="stat-sub"><span>🗺️</span> Multi-stop pickup batches</div>
+      </div>
+
+      <div class="stat-card purple">
+        <div class="stat-label">Estimated Distance Saved</div>
+        <div class="stat-value">38.7 km</div>
+        <div class="stat-sub"><span>🌱</span> Compared to individual trips</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The Core Innovation Section: Problem vs Solution -->
+  <section id="problem-solution" class="section">
+    <div class="container">
+      <h2 class="section-title">The Logistics Challenge & Our Core Innovation</h2>
+      <p class="section-subtitle">
+        Why small donations fail without aggregation, and how FoodBridge transforms fragmented surplus into reliable community meals.
+      </p>
+
+      <div class="comparison-grid">
+        <!-- The Traditional Broken Baseline -->
+        <div class="comparison-box bad">
+          <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:1rem;">
+            <span style="font-size:1.75rem;">❌</span>
+            <h3 style="font-size:1.35rem; color:#991b1b;">The Problem: Fragmented Single Pickups</h3>
+          </div>
+          <p style="font-size:0.95rem; color:#7f1d1d; margin-bottom:1.25rem;">
+            15 campus providers each have only 5 to 15 surplus meals. An NGO located 3 km away feeding 80 people cannot make 15 separate trips because fuel costs and driver hours exceed the value of the food.
+          </p>
+          <ul style="list-style:none; display:flex; flex-direction:column; gap:0.6rem; font-size:0.9rem; color:#991b1b;">
+            <li>⛔ 15 separate return trips = <strong>over 45.1 km of travel</strong></li>
+            <li>⛔ Enormous fuel consumption & vehicular emissions</li>
+            <li>⛔ Bakeries throw away good food because pickups never arrive</li>
+            <li>⛔ NGOs remain under-supplied despite nearby food abundance</li>
+          </ul>
+        </div>
+
+        <!-- The FoodBridge Innovation -->
+        <div class="comparison-box good">
+          <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:1rem;">
+            <span style="font-size:1.75rem;">✅</span>
+            <h3 style="font-size:1.35rem; color:#065f46;">The Solution: Smart Multi-Stop Aggregation</h3>
+          </div>
+          <p style="font-size:0.95rem; color:#064e3b; margin-bottom:1.25rem;">
+            FoodBridge groups nearby donations into consolidated collection batches and calculates the shortest multi-stop circuit. One vehicle visits all donors in sequence and delivers 80+ meals in one go.
+          </p>
+          <ul style="list-style:none; display:flex; flex-direction:column; gap:0.6rem; font-size:0.9rem; color:#065f46;">
+            <li>✨ 1 consolidated multi-stop route = <strong>only 6.4 km total travel</strong></li>
+            <li>✨ <strong>85.9% reduction in distance and fuel burned</strong></li>
+            <li>✨ All 15 bakeries, restaurants, and messes participate with zero friction</li>
+            <li>✨ NGO receives exact requirement (80+ meals) on time and safe</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Live Interactive Map Demonstration Preview -->
+      <div style="margin-top:3.5rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; flex-wrap:wrap; gap:1rem;">
+          <div>
+            <h3 style="font-size:1.4rem; margin-bottom:0.25rem;">Campus Area Route Simulation</h3>
+            <p style="font-size:0.9rem; color:var(--gray-600); margin:0;">
+              Demonstrating dynamic Nearest-Neighbour sequence from College Area across 9 bakeries, 4 restaurants, 2 messes, ending at Hope NGO.
+            </p>
+          </div>
+          <a href="http://127.0.0.1:5000/login?role=ngo" class="btn btn-sm btn-primary">Try Routing in NGO Hub &rarr;</a>
+        </div>
+
+        <div id="landingDemoMap" class="map-container"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Stepper -->
+  <section id="how-it-works" class="section" style="background:var(--white); border-top:1px solid var(--border-light); border-bottom:1px solid var(--border-light);">
+    <div class="container">
+      <h2 class="section-title">How FoodBridge Operates</h2>
+      <p class="section-subtitle">
+        A simple four-step workflow designed for rapid evening food redistribution.
+      </p>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <h3>Post Surplus</h3>
+          <p>Bakeries, cafes, and hostel messes enter surplus meals, prep time, and pickup deadline in under 30 seconds.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <h3>Smart Aggregation</h3>
+          <p>Our algorithm verifies food safety deadlines and groups neighboring donations to match exact NGO meal demands.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <h3>Route Optimization</h3>
+          <p>Nearest-Neighbour engine creates an optimal multi-stop pickup plan, eliminating redundant trips and cutting mileage.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">4</div>
+          <h3>Volunteer Delivery</h3>
+          <p>Volunteers collect donations in sequence, verify freshness, and hand over safe meals to NGO community kitchens.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UN Sustainable Development Goals (SDG) Impact Section -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Aligned with Global Sustainability Goals</h2>
+      <p class="section-subtitle">
+        FoodBridge directly accelerates progress on three key United Nations Sustainable Development Goals.
+      </p>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1.75rem;">
+        <div class="card" style="border-top:4px solid #d97706;">
+          <div style="font-size:2.2rem; margin-bottom:0.75rem;">🍲</div>
+          <h3 style="font-size:1.3rem; margin-bottom:0.5rem; color:#b45309;">SDG 2: Zero Hunger</h3>
+          <p style="font-size:0.9rem; color:var(--gray-600);">
+            Redistributes nutritious prepared food from educational institutions and local bakeries directly to marginalized community shelters, closing daily dietary gaps.
+          </p>
+        </div>
+
+        <div class="card" style="border-top:4px solid #059669;">
+          <div style="font-size:2.2rem; margin-bottom:0.75rem;">♻️</div>
+          <h3 style="font-size:1.3rem; margin-bottom:0.5rem; color:#047857;">SDG 12: Responsible Consumption</h3>
+          <p style="font-size:0.9rem; color:var(--gray-600);">
+            Halves per capita post-retail food waste in campus commercial zones, establishing transparent accountability for surplus food management.
+          </p>
+        </div>
+
+        <div class="card" style="border-top:4px solid #0284c7;">
+          <div style="font-size:2.2rem; margin-bottom:0.75rem;">🌍</div>
+          <h3 style="font-size:1.3rem; margin-bottom:0.5rem; color:#0369a1;">SDG 13: Climate Action</h3>
+          <p style="font-size:0.9rem; color:var(--gray-600);">
+            Prevents landfill methane emissions by diverting organic waste, while multi-stop route optimization reduces logistics CO2 emissions by up to 68%.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Food Safety Statutory Notice -->
+  <section style="background:#f0fdf4; border-top:1px solid #bbf7d0; padding:2rem 0;">
+    <div class="container">
+      <div style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
+        <span style="font-size:2rem;">🛡️</span>
+        <div style="flex:1;">
+          <strong style="color:var(--primary-900); font-size:1rem;">Food Safety & Compliance Protocol:</strong>
+          <p style="margin:0; font-size:0.85rem; color:var(--gray-700);">
+            All participating bakeries and restaurants must adhere to safe preparation timestamps and clean storage practices. Food approaching its pickup deadline is flagged, and expired items are automatically barred from redistribution. FoodBridge provides logistics management and does not substitute statutory food authority inspections.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Global Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.75rem;">
+            <span style="font-size:1.6rem;">🌱</span>
+            <h3 style="margin:0;">FoodBridge</h3>
+          </div>
+          <p>
+            An intelligent food redistribution network solving the logistics bottleneck between urban food surplus and community demand through multi-stop route optimization.
+          </p>
+          <div style="margin-top:1rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <span class="badge" style="background:#064e3b; color:#6ee7b7;">SDG 2: Zero Hunger</span>
+            <span class="badge" style="background:#064e3b; color:#6ee7b7;">SDG 12: Responsible Consumption</span>
+            <span class="badge" style="background:#064e3b; color:#6ee7b7;">SDG 13: Climate Action</span>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul class="footer-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="http://127.0.0.1:5000/impact">Live Impact Report</a></li>
+            <li><a href="#problem-solution">Routing Algorithm</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Portals</h4>
+          <ul class="footer-links">
+            <li><a href="http://127.0.0.1:5000/register?role=donor">Food Donor Registration</a></li>
+            <li><a href="http://127.0.0.1:5000/register?role=ngo">NGO Beneficiary Hub</a></li>
+            <li><a href="http://127.0.0.1:5000/register?role=volunteer">Volunteer Logistics</a></li>
+            <li><a href="http://127.0.0.1:5000/login">Demo Credentials</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Safety & Compliance</h4>
+          <p style="font-size: 0.8rem; color: var(--gray-400); line-height: 1.5;">
+            FoodBridge provides logistical aggregation. All providers and NGOs are expected to follow local food sanitation and hygiene standards. This platform does not replace statutory food safety inspections.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 FoodBridge Redistribution Platform. Fictional Academic Project.</div>
+        <div style="display:flex; gap:1.5rem;">
+          <span style="color:var(--primary-400);">Nearest-Neighbour Routing Engine</span>
+          <span>OpenStreetMap & Leaflet.js</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="static/js/main.js"></script>
+  <script src="static/js/map.js"></script>
+  <script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Interactive multi-stop route around fictional college area
+    const demoRoute = {
+      start_location: { name: 'Campus Central Staging Point', latitude: 12.9716, longitude: 77.5946 },
+      ngo_location: { name: 'Hope Community Food Relief NGO', latitude: 12.9960, longitude: 77.6180, address: 'Community Center 14 (3.1 km NE)' },
+      ordered_stops: [
+        { name: 'Sunrise Artisan Bakes', latitude: 12.9725, longitude: 77.5930, meal_quantity: 10, stop_sequence: 1, address: 'Shop 4, College North Lane' },
+        { name: 'Sweet Hearth Bakehouse', latitude: 12.9735, longitude: 77.5910, meal_quantity: 14, stop_sequence: 2, address: '8 West Campus Plaza' },
+        { name: 'Hostel Block A Student Mess', latitude: 12.9710, longitude: 77.5880, meal_quantity: 15, stop_sequence: 3, address: 'Men Hostel Quadrangle' },
+        { name: 'College Curry Bowl Diner', latitude: 12.9720, longitude: 77.5990, meal_quantity: 15, stop_sequence: 4, address: '102 Food Street' },
+        { name: 'Golden Crust Patisserie', latitude: 12.9740, longitude: 77.5960, meal_quantity: 8, stop_sequence: 5, address: '12 Avenue Road' }
+      ]
+    };
+    initFoodBridgeMap('landingDemoMap', demoRoute);
+  });
+  </script>
+</body>
+</html>
